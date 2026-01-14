@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>你画我猜（Anime词库）</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h1>你画我猜（Anime）</h1>
+
+    <div class="panel">
+      <input id="name" placeholder="你的昵称" maxlength="12" />
+      <input id="room" placeholder="房间号（例如 1234）" maxlength="16" />
+      <button id="create">创建房间</button>
+      <button id="join">加入房间</button>
+      <button id="start" disabled>开始游戏（房主）</button>
+    </div>
+
+    <div class="info">
+      <div>你：<span id="me">-</span> ｜ 房间：<span id="roomId">-</span></div>
+      <div>房主：<span id="hostName">-</span> ｜ 画手：<span id="drawerName">-</span></div>
+      <div>提示：<span id="hint">-</span></div>
+      <div class="secret">（只有画手看到）题目：<span id="word">-</span></div>
+
+      <div class="drawer-actions">
+        <button id="skip" disabled>跳过该题（画手）</button>
+        <button id="end" disabled>结束回合（画手）</button>
+        <button id="clear" disabled>清空画布（画手）</button>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="canvas-wrap">
+        <canvas id="canvas" width="720" height="420"></canvas>
+        <canvas id="preview" width="720" height="420"></canvas>
+      </div>
+
+      <div class="side">
+        <div class="box">
+          <h3>玩家</h3>
+          <ul id="players"></ul>
+        </div>
+
+        <div class="box">
+          <h3>聊天 / 猜词</h3>
+          <div id="log" class="log"></div>
+          <div class="chat">
+            <input id="chat" placeholder="输入猜测后回车发送" maxlength="60" />
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>画笔（画手）</h3>
+          <div class="tools">
+            <label>工具
+              <select id="tool">
+                <option value="pen">画笔</option>
+                <option value="line">直线</option>
+                <option value="rect">方形</option>
+                <option value="circle">圆形</option>
+              </select>
+            </label>
+
+            <label>粗细 <input id="size" type="range" min="2" max="16" value="5"/></label>
+            <label>颜色 <input id="color" type="color" value="#111111"/></label>
+
+            <div id="palette" class="palette"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="./client.js"></script>
+</body>
+</html>
+
+
+

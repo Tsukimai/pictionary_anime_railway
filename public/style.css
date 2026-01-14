@@ -1,0 +1,100 @@
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Arial;
+  margin: 0;
+
+  background-image: url("./bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
+  background-color: rgba(246, 247, 251, 0.88);
+  background-blend-mode: lighten;
+}
+
+.wrap {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+.panel input { padding: 8px; margin-right: 8px; }
+.panel button { padding: 8px 10px; margin-right: 8px; cursor: pointer; }
+
+.main { display: flex; gap: 14px; margin-top: 14px; }
+
+.canvas-wrap{
+  position: relative;
+  width: 720px;
+  height: 420px;
+}
+
+#canvas {
+  position: absolute;
+  left: 0; top: 0;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  z-index: 1;
+}
+
+#preview{
+  position: absolute;
+  left: 0; top: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.side { width: 340px; display: flex; flex-direction: column; gap: 12px; }
+
+.box {
+  background: rgba(255,255,255,0.92);
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.log {
+  height: 220px;
+  overflow: auto;
+  background: #fafafa;
+  border: 1px solid #eee;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.chat input { width: 100%; padding: 10px; box-sizing: border-box; }
+
+.info {
+  margin-top: 10px;
+  background: rgba(255,255,255,0.92);
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.secret { color: #b10000; margin-top: 6px; }
+
+.drawer-actions{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+  flex-wrap:wrap;
+}
+
+.tools { display: flex; flex-direction: column; gap: 8px; }
+
+.palette { display: flex; flex-wrap: wrap; gap: 6px; }
+.palette .sw {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+}
+
+
+
